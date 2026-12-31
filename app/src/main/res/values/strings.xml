@@ -1,6 +1,18 @@
 <resources>
     <string name="app_name">Ma\'Had Apps</string>
+    <string name="back">Kembali</string>
+    <string name="articles">Artikel</string>
+    <string name="more_articles">Artikel Lainnya</string>
+    <string name="daily_doa">Doa Harian</string>
+    <string name="hadits">Hadits</string>
+    <string name="morning_dzikir">Dzikir Pagi</string>
+    <string name="evening_dzikir">Dzikir Petang</string>
+    <string name="search_doa">Cari doa…</string>
+    <string name="clear_search">Hapus pencarian</string>
+    <string name="doa_not_found">Doa tidak ditemukan</string>
+    <string name="basmalah" translatable="false">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</string>
     <string name="dzikir_title">%1$d. %2$s</string>
     <string name="dzikir_benefit">Keutamaan</string>
-    <string name="article_with_source">%1$s\n\nSumber:\n%2$s</string>
+    <string name="source">Sumber</string>
+    <string name="open_banner">Buka artikel</string>
 </resources>
