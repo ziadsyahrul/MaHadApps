@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Ma\'Had Apps</string>
+    <string name="dzikir_title">%1$d. %2$s</string>
+    <string name="dzikir_benefit">Keutamaan</string>
 </resources>
