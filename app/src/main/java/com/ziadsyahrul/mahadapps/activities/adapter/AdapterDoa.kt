@@ -23,9 +23,9 @@ class AdapterDoa(private val modelBacaan: MutableList<ModelDoa>) :
             if (p0 == null || p0.length == 0) {
                 filteredList.addAll(modelBacaanListFull)
             } else {
-                val filteredPattern = p0.toString().toLowerCase()
+                val filteredPattern = p0.toString().lowercase()
                 for (modelDoaFilter in modelBacaanListFull) {
-                    if (modelDoaFilter.strTitle!!.toLowerCase().contains(filteredPattern)) {
+                    if (modelDoaFilter.strTitle!!.lowercase().contains(filteredPattern)) {
                         filteredList.add(modelDoaFilter)
                     }
                 }
