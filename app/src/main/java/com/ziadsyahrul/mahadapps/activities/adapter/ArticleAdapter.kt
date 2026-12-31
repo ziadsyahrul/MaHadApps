@@ -1,7 +1,6 @@
 package com.ziadsyahrul.mahadapps.activities.adapter
 
 import android.content.Context
-import android.media.Image
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,6 +10,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.ziadsyahrul.mahadapps.R
 import com.ziadsyahrul.mahadapps.activities.image.ImageArticle
+import com.ziadsyahrul.mahadapps.content.ContentStore
 
 class ArticleAdapter(
     private val context: Context,
@@ -22,7 +22,7 @@ class ArticleAdapter(
         val title = view.findViewById<TextView>(R.id.txtArticle)
         val button = view.findViewById<Button>(R.id.button)
         fun bindView(image: ImageArticle, listener: (ImageArticle) -> Unit){
-            imageSrc.setImageResource(image.imageSrc)
+            ContentStore.get(imageSrc.context).showImage(image, imageSrc)
             title.text = image.imageTitle
             button.setOnClickListener { listener(image) }
         }

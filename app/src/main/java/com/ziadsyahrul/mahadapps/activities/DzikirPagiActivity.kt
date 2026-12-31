@@ -7,7 +7,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.ziadsyahrul.mahadapps.R
 import com.ziadsyahrul.mahadapps.activities.adapter.AdapterDzikir
-import com.ziadsyahrul.mahadapps.activities.model.ModelDzikir
+import com.ziadsyahrul.mahadapps.content.ContentCollection
+import com.ziadsyahrul.mahadapps.content.ContentStore
 
 class DzikirPagiActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,7 +20,7 @@ class DzikirPagiActivity : AppCompatActivity() {
 
         findViewById<RecyclerView>(R.id.rvListDzikir).apply {
             layoutManager = LinearLayoutManager(this@DzikirPagiActivity)
-            adapter = AdapterDzikir(ModelDzikir.load(assets, "dzikirpagi.json"))
+            adapter = AdapterDzikir(ContentStore.get(context).load(ContentCollection.DZIKIR_PAGI))
         }
     }
 }

@@ -16,10 +16,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.ziadsyahrul.mahadapps.R
 import com.ziadsyahrul.mahadapps.activities.adapter.AdapterDoa
 import com.ziadsyahrul.mahadapps.activities.model.ModelDoa
-import org.json.JSONException
-import org.json.JSONObject
-import java.io.IOException
-import java.nio.charset.StandardCharsets
+import com.ziadsyahrul.mahadapps.content.ContentCollection
+import com.ziadsyahrul.mahadapps.content.ContentStore
 
 class DoaHarianActivity : AppCompatActivity() {
 
@@ -71,33 +69,9 @@ class DoaHarianActivity : AppCompatActivity() {
     }
 
     private fun getDoaHarian() {
-        try {
-            val stream = assets.open("doaharian.json")
-            val size = stream.available()
-            val buffer = ByteArray(size)
-            stream.read(buffer)
-            stream.close()
-            val strResponse = String(buffer, StandardCharsets.UTF_8)
-            try {
-                val jsonObject = JSONObject(strResponse)
-                val jsonArray = jsonObject.getJSONArray("data")
-                for (i in 0 until jsonArray.length()) {
-                    val jsonObjectData = jsonArray.getJSONObject(i)
-                    val dataModel = ModelDoa()
-                    dataModel.strId = jsonObjectData.getString("id")
-                    dataModel.strTitle = jsonObjectData.getString("title")
-                    dataModel.strArabic = jsonObjectData.getString("arabic")
-                    dataModel.strLatin = jsonObjectData.getString("latin")
-                    dataModel.strTranslation = jsonObjectData.getString("translation")
-                    modelDoa.add(dataModel)
-                }
-                adapterDoa = AdapterDoa(modelDoa)
-                findViewById<RecyclerView>(R.id.rvListDoa).adapter = adapterDoa
-            } catch (e: JSONException) {
-                e.printStackTrace()
-            }
-        } catch (ignored: IOException) {
-        }
+        modelDoa.addAll(ContentStore.get(this).load(ContentCollection.DOA))
+        adapterDoa = AdapterDoa(modelDoa)
+        findViewById<RecyclerView>(R.id.rvListDoa).adapter = adapterDoa
     }
 
     companion object {

@@ -11,7 +11,7 @@ class DzikirDataTest {
 
     private fun assertComplete(items: List<ModelDzikir>) {
         assertEquals(19, items.size)
-        assertEquals((1..19).toList(), items.map { it.id })
+        assertEquals((1..19).toList(), items.map { it.number })
         assertEquals(19, items.map { it.arabic }.distinct().size)
         items.forEach {
             assertTrue(it.title, listOf(it.title, it.count, it.arabic, it.latin, it.translation, it.benefit, it.source).none(String::isBlank))

@@ -18,7 +18,7 @@ class AdapterDzikir(private val items: List<ModelDzikir>) :
 
     override fun onBindViewHolder(holder: ListViewHolder, position: Int) {
         val item = items[position]
-        holder.title.text = holder.itemView.context.getString(R.string.dzikir_title, item.id, item.title)
+        holder.title.text = holder.itemView.context.getString(R.string.dzikir_title, item.number, item.title)
         holder.count.text = item.count
         holder.arabic.text = item.arabic
         holder.latin.text = item.latin

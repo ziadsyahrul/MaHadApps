@@ -6,6 +6,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.ziadsyahrul.mahadapps.R
 import com.ziadsyahrul.mahadapps.activities.image.ImageArticle
+import com.ziadsyahrul.mahadapps.content.ContentStore
 
 class DetailArticleActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,9 +21,12 @@ class DetailArticleActivity : AppCompatActivity() {
         val titleArticle = findViewById<TextView>(R.id.txt_detail_article)
         val descArticle = findViewById<TextView>(R.id.txtDescArticle)
 
-        imgSrc.setImageResource(detail!!.imageSrc)
+        ContentStore.get(this).showImage(detail!!, imgSrc)
         titleArticle.text = detail.imageTitle
-        descArticle.text = detail.imageDesc
+        val source = listOfNotNull(detail.sourceName, detail.sourceUrl).joinToString("\n")
+        descArticle.text =
+            if (source.isEmpty()) detail.imageDesc
+            else getString(R.string.article_with_source, detail.imageDesc, source)
 
     }
 }

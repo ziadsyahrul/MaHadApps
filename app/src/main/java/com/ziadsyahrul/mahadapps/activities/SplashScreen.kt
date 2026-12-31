@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.view.WindowManager
 import com.ziadsyahrul.mahadapps.R
+import com.ziadsyahrul.mahadapps.content.ContentSync
 
 class SplashScreen : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -17,6 +18,8 @@ class SplashScreen : AppCompatActivity() {
             WindowManager.LayoutParams.FLAG_FULLSCREEN,
             WindowManager.LayoutParams.FLAG_FULLSCREEN
         )
+
+        ContentSync.start(this)
 
         Handler().postDelayed({
             val intent = Intent(this, MainActivity::class.java)
